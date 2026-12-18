@@ -37,12 +37,18 @@ latest.log      <- log of the most recent run (git-ignored)
 
 ## Usage
 
-Requires Python 3.12+.
+Requires Python 3.12+. Install with pip, ideally in a virtual environment:
 
 ```sh
 python3 -m venv .venv && source .venv/bin/activate
+pip install git+https://github.com/faulkner-re/falcon-generator.git
+falcon build --source path/to/site
+```
+
+To work on Falcon itself, install from a clone:
+
+```sh
 pip install -e ".[dev]"
-falcon build            # or: python3 app.py build
 pytest
 ruff check .
 ```
@@ -52,7 +58,13 @@ Each run overwrites `latest.log` with a full DEBUG log; warnings and errors also
 
 ## Configuration
 
-Copy `falcon.example.toml` to `falcon.toml`. TOML is read with Python's built-in `tomllib`.
+Copy `falcon.example.toml` to `falcon.toml` in your site's folder. Every key is optional.
+
+- `[site]` describes the site (`title`, `url`, `baseurl`, ...). Any extra keys are kept for templates.
+- `[build]` controls the generator (`destination`, `permalink`, `exclude`, ...). Unknown keys are errors.
+
+`--destination`, `--baseurl`, `--drafts` and `--future` override the file, and `--config` picks a
+different one. Set `FALCON_ENV` (or `JEKYLL_ENV`) to name the environment; the default is `development`.
 
 ## Planned stack
 

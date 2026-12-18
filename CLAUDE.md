@@ -15,7 +15,7 @@ collides with the Falcon web framework on PyPI. The CLI command is `falcon`.
 
 ```sh
 pip install -e ".[dev]"     # into a .venv
-falcon build [--source DIR] [--destination DIR] [--verbose]   # or python3 app.py build
+falcon build --source DIR    # or python3 app.py build; see --help for overrides
 pytest                      # all tests; single test: pytest tests/test_cli.py::test_build_writes_latest_log
 ruff check . && ruff format --check .
 ```
@@ -25,6 +25,9 @@ ruff check . && ruff format --check .
 - **Jekyll content compatibility first**: `_posts/YYYY-MM-DD-slug.md`, `_layouts/`, `_includes/`, `_data/`, YAML front
   matter, Jekyll permalink styles. Hugo comes later.
 - Output goes to `_site/`. Site config is `falcon.toml` (stdlib `tomllib`). See `falcon.example.toml`.
+  `falcon_generator/config.py` validates it: `[site]` keeps unknown keys for templates, `[build]` rejects them.
+  Don't log custom `[site]` values, which may be private.
+- Packaging is plain pip, not uv.
 - Templates: **Jinja2** (decided in issue #4; Liquid is not supported, and the owner converts templates by hand). Keep
   Jekyll's structure (`layout:` chaining, `_includes/`, `site`/`page`/`content`) with autoescape on.
 - Generated and starter HTML: accessible (WCAG 2.2 AA, semantic landmarks), vanilla HTML5 + CSS3 first, with minimal
