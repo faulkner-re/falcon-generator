@@ -58,3 +58,10 @@ Copy `falcon.example.toml` to `falcon.toml`. TOML is read with Python's built-in
 
 Jinja2 (templates), markdown-it-py (CommonMark), PyYAML (front matter), Pygments (highlighting),
 watchfiles (dev server). Dependencies are added as each feature lands.
+
+## License
+
+Copyright 2026 Matt Faulkner. Licensed under the [Apache License 2.0](LICENSE).
+
+You may use, modify and sell this software. If you redistribute it or a modified version, keep the
+copyright notices and include the credit in [NOTICE](NOTICE), as the license requires.
