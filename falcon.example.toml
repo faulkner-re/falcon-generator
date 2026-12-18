@@ -1,0 +1,14 @@
+# Example Falcon Generator site config. Copy to falcon.toml.
+# The schema is tracked in the "Site config" roadmap issue and may change.
+
+[site]
+title = "My Site"
+url = "https://example.com"
+baseurl = ""
+description = ""
+
+[build]
+source = "."
+destination = "_site"
+permalink = "date"   # Jekyll styles: date, pretty, ordinal, none, or a custom pattern
+exclude = ["README.md", "falcon.toml"]
