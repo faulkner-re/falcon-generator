@@ -1,14 +1,21 @@
-# Example Falcon Generator site config. Copy to falcon.toml.
-# The schema is tracked in the "Site config" roadmap issue and may change.
+# Example Falcon Generator site config. Copy to falcon.toml in your site's folder.
+# Every key is optional. Key names follow Jekyll's _config.yml.
 
 [site]
 title = "My Site"
-url = "https://example.com"
-baseurl = ""
 description = ""
+url = "https://example.com"   # no path; use baseurl for that
+baseurl = ""                  # e.g. "/blog" if the site lives in a subfolder
+
+# Any other key here is kept for your templates, e.g. site.author
+author = "Your Name"
 
 [build]
-source = "."
-destination = "_site"
-permalink = "date"   # Jekyll styles: date, pretty, ordinal, none, or a custom pattern
-exclude = ["README.md", "falcon.toml"]
+destination = "_site"         # relative to the site's folder
+permalink = "date"            # date, pretty, ordinal, weekdate, none, or "/:year/:title/"
+timezone = "UTC"              # e.g. "America/Chicago"
+exclude = ["README.md"]       # added to Falcon's built-in excludes
+include = [".htaccess"]       # dotfiles to publish anyway
+keep_files = [".git", ".svn"] # left alone when the output folder is cleaned
+future = false                # publish posts dated in the future
+show_drafts = false           # publish posts from _drafts/
